@@ -1,1 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VELORA</title>
 
+    <style>
+        body {
+            margin: 0;
+            font-family: Helvetica, Arial, sans-serif;
+            background: #fff;
+            color: #111;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            padding: 25px 50px;
+            border-bottom: 1px solid #eee;
+        }
+
+        header h1 {
+            letter-spacing: 3px;
+            font-size: 20px;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #111;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .hero {
+            height: 90vh;
+            background: url('https://images.unsplash.com/photo-1521336575822-6da63fb45455') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-weight: 300;
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            padding: 60px;
+        }
+
+        .card {
+            position: relative;
+        }
+
+        .card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        button {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            opacity: 0;
+        }
+
+        .card:hover button {
+            opacity: 1;
+        }
+
+        .info {
+            padding: 10px 0;
+        }
+
+        /* CART PANEL */
+        .cart {
+            position: fixed;
+            right: -350px;
+            top: 0;
+            width: 350px;
+            height: 100%;
+            background: #fff;
+            border-left: 1px solid #eee;
+            padding: 20px;
+            transition: 0.3s;
+            overflow-y: auto;
+        }
+
+        .cart.open {
+            right: 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .cart h2 {
+            margin-top: 0;
+        }
+
+        .total {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .remove {
+            cursor: pointer;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>VELORA</h1>
+    <nav>
+        <a onclick="toggleCart()">CART (<span id="count">0</span>)</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>NEW COLLECTION 2026</h2>
+</section>
+
+<div class="products">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1544441893-675973e31985">
+        <button onclick="addToCart('Leather Bag', 5499)">ADD</button>
+        <div class="info">
+            <h3>Leather Bag</h3>
+            <p>₹5499</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+        <button onclick="addToCart('Heels', 3999)">ADD</button>
+        <div class="info">
+            <h3>Heels</h3>
+            <p>₹3999</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d">
+        <button onclick="addToCart('Silk Outfit', 7499)">ADD</button>
+        <div class="info">
+            <h3>Silk Outfit</h3>
+            <p>₹7499</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- CART -->
+<div class="cart" id="cart">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <div class="total">Total: ₹<span id="total">0</span></div>
+</div>
+
+<script>
+let cart = [];
+
+function toggleCart() {
+    document.getElementById("cart").classList.toggle("open");
+}
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    updateCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function updateCart() {
+    let cartItems = document.getElementById("cartItems");
+    let total = 0;
+
+    cartItems.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                ${item.name} - ₹${item.price}
+                <span class="remove" onclick="removeItem(${index})">X</span>
+            </div>
+        `;
+    });
+
+    document.getElementById("count").innerText = cart.length;
+    document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+                      </html>
