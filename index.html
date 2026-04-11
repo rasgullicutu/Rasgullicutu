@@ -1,217 +1,70 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>VELORA</title>
-
-    <style>
-        body {
-            margin: 0;
-            font-family: Helvetica, Arial, sans-serif;
-            background: #fff;
-            color: #111;
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            padding: 25px 50px;
-            border-bottom: 1px solid #eee;
-        }
-
-        header h1 {
-            letter-spacing: 3px;
-            font-size: 20px;
-        }
-
-        nav a {
-            margin-left: 25px;
-            text-decoration: none;
-            color: #111;
-            font-size: 13px;
-            cursor: pointer;
-        }
-
-        .hero {
-            height: 90vh;
-            background: url('https://images.unsplash.com/photo-1521336575822-6da63fb45455') center/cover no-repeat;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-        }
-
-        .hero h2 {
-            font-weight: 300;
-            background: rgba(0,0,0,0.3);
-            padding: 20px;
-        }
-
-        .products {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-            padding: 60px;
-        }
-
-        .card {
-            position: relative;
-        }
-
-        .card img {
-            width: 100%;
-            height: 350px;
-            object-fit: cover;
-        }
-
-        button {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 10px 20px;
-            border: none;
-            background: white;
-            cursor: pointer;
-            opacity: 0;
-        }
-
-        .card:hover button {
-            opacity: 1;
-        }
-
-        .info {
-            padding: 10px 0;
-        }
-
-        /* CART PANEL */
-        .cart {
-            position: fixed;
-            right: -350px;
-            top: 0;
-            width: 350px;
-            height: 100%;
-            background: #fff;
-            border-left: 1px solid #eee;
-            padding: 20px;
-            transition: 0.3s;
-            overflow-y: auto;
-        }
-
-        .cart.open {
-            right: 0;
-        }
-
-        .cart-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .cart h2 {
-            margin-top: 0;
-        }
-
-        .total {
-            margin-top: 20px;
-            font-weight: bold;
-        }
-
-        .remove {
-            cursor: pointer;
-            color: red;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELORÉ</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
 <header>
-    <h1>VELORA</h1>
-    <nav>
-        <a onclick="toggleCart()">CART (<span id="count">0</span>)</a>
-    </nav>
+  <div class="logo">VELORÉ</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="cart">🛒 <span id="count">0</span></div>
 </header>
 
 <section class="hero">
-    <h2>NEW COLLECTION 2026</h2>
+  <h1>Luxury In Silence</h1>
+  <p>Dark premium essentials for modern taste.</p>
+  <button onclick="scrollToShop()">Explore</button>
 </section>
 
-<div class="products">
+<section class="shop" id="shop">
+  <h2>Featured Collection</h2>
+
+  <div class="grid">
 
     <div class="card">
-        <img src="https://images.unsplash.com/photo-1544441893-675973e31985">
-        <button onclick="addToCart('Leather Bag', 5499)">ADD</button>
-        <div class="info">
-            <h3>Leather Bag</h3>
-            <p>₹5499</p>
-        </div>
+      <h3>Obsidian Watch</h3>
+      <p>₹7,999</p>
+      <button onclick="addToCart()">Add</button>
     </div>
 
     <div class="card">
-        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
-        <button onclick="addToCart('Heels', 3999)">ADD</button>
-        <div class="info">
-            <h3>Heels</h3>
-            <p>₹3999</p>
-        </div>
+      <h3>Noir Leather Bag</h3>
+      <p>₹5,499</p>
+      <button onclick="addToCart()">Add</button>
     </div>
 
     <div class="card">
-        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d">
-        <button onclick="addToCart('Silk Outfit', 7499)">ADD</button>
-        <div class="info">
-            <h3>Silk Outfit</h3>
-            <p>₹7499</p>
-        </div>
+      <h3>Veloré Jacket</h3>
+      <p>₹9,999</p>
+      <button onclick="addToCart()">Add</button>
     </div>
 
-</div>
+  </div>
+</section>
 
-<!-- CART -->
-<div class="cart" id="cart">
-    <h2>Your Cart</h2>
-    <div id="cartItems"></div>
-    <div class="total">Total: ₹<span id="total">0</span></div>
-</div>
+<section class="about" id="about">
+  <h2>About VELORÉ</h2>
+  <p>Crafted for those who value elegance, depth, and timeless presence.</p>
+</section>
 
-<script>
-let cart = [];
+<section class="contact" id="contact">
+  <h2>Contact</h2>
+  <p>Email: hello@velore.com</p>
+</section>
 
-function toggleCart() {
-    document.getElementById("cart").classList.toggle("open");
-}
+<footer>
+  © 2026 VELORÉ. All rights reserved.
+</footer>
 
-function addToCart(name, price) {
-    cart.push({name, price});
-    updateCart();
-}
-
-function removeItem(index) {
-    cart.splice(index, 1);
-    updateCart();
-}
-
-function updateCart() {
-    let cartItems = document.getElementById("cartItems");
-    let total = 0;
-
-    cartItems.innerHTML = "";
-
-    cart.forEach((item, index) => {
-        total += item.price;
-
-        cartItems.innerHTML += `
-            <div class="cart-item">
-                ${item.name} - ₹${item.price}
-                <span class="remove" onclick="removeItem(${index})">X</span>
-            </div>
-        `;
-    });
-
-    document.getElementById("count").innerText = cart.length;
-    document.getElementById("total").innerText = total;
-}
-</script>
-
+<script src="script.js"></script>
 </body>
-                      </html>
+</html>
